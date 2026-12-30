@@ -395,7 +395,8 @@
           ]
         }
       },
-      "decisionLogic": "Prefer a responsive bidder over restarting the process; record an open question on mobilization."
+      "decisionLogic": "Prefer a responsive bidder over restarting the process; record an open question on mobilization.",
+      "context": "contemporaneous"
     },
     {
       "id": "EVT-JUS-AWARD-014-MEMBER-01",

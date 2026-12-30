@@ -151,7 +151,7 @@ class DeliberationTests(unittest.TestCase):
         for r in d["records"]:
             if r["type"] == "Justification":
                 r["statedAt"] = "2026-09-24T10:00:00Z"
-        self.assertIn("DELIB_REQUIRED", codes(d))
+        self.assertTrue({"DELIB_REQUIRED", "DELIB_TIME"} & codes(d))
 
     def test_missing_decided_at(self):
         d = load()

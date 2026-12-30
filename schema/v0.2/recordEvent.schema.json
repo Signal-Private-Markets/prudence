@@ -37,7 +37,46 @@
           "type": "string"
         },
         "from": {},
-        "to": {}
+        "to": {},
+        "approvalSnapshot": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "allOf": [
+                {
+                  "$ref": "decision.schema.json"
+                },
+                {
+                  "properties": {
+                    "status": {
+                      "const": "approved"
+                    }
+                  },
+                  "not": {
+                    "required": [
+                      "supersededBy"
+                    ]
+                  }
+                }
+              ]
+            },
+            "justifications": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "justification.schema.json"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "justifications"
+          ],
+          "additionalProperties": false
+        },
+        "successor": {
+          "$ref": "common.schema.json#/$defs/recordRef"
+        }
       },
       "required": [
         "kind"
@@ -68,6 +107,90 @@
               "to": {
                 "type": "string"
               }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "created"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "field"
+                  ]
+                },
+                {
+                  "required": [
+                    "from"
+                  ]
+                },
+                {
+                  "required": [
+                    "to"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "status_changed"
+              },
+              "to": {
+                "const": "approved"
+              }
+            },
+            "required": [
+              "to"
+            ]
+          },
+          "then": {
+            "required": [
+              "approvalSnapshot"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "approvalSnapshot"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "status_changed"
+              },
+              "to": {
+                "const": "superseded"
+              }
+            },
+            "required": [
+              "to"
+            ]
+          },
+          "then": {
+            "required": [
+              "successor"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "successor"
+              ]
             }
           }
         },

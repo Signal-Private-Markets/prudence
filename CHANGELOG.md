@@ -23,3 +23,12 @@ First public draft for implementation and feedback.
 Credits: architecture and development by Signal Private Markets Infrastructure, Inc.; outside contributions credited to their respective contributors.
 
 Release preparation: clarified Signal ownership and release authority, contributor rights, the open-core commitment and the canonical namespace (https://prudence.signalprivatemarkets.com/open/core/v0.1/). No concept, schema rule or validator behavior changed.
+
+### v0.2 corrective review cycle (development draft)
+
+- Require an approval-time Decision/Justification snapshot, lock critical fields at choice, and preserve original approval/authority through succession.
+- Distinguish contemporaneous from retrospective Justifications; require documented comparative assessment or explicit unavailability, timely supporting Evidence, and coherent record events.
+- Reject unauthorized attempts unless individually documented as exceptions; validate effective dates, mandate, authorization interval and execution event timestamps.
+- Reject duplicate keys and non-finite numbers in the version-aware entrypoint. The original v0.1 CLI and schemas are unchanged.
+- Add adversarial/positive regression tests, pull-request CI and manual-only version-isolated release assembly. Preserve v0.1 normative files from the immutable baseline; deploy no draft from a push to main.
+- Supplied snapshot consistency is not cryptographic integrity or proof of history completeness.

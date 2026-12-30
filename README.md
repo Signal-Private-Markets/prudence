@@ -72,3 +72,5 @@ Apache License 2.0. See `LICENSE`.
 ## Development draft: v0.2 Decision Deliberation
 
 The [Decision Deliberation Proposal](proposals/decision-deliberation.md) defines the versioned successor draft. The original v0.1 schemas and CLI remain unchanged. For local development use `python validate/prudence_validate_versioned.py FILE` to validate an explicitly declared v0.1 or v0.2 record set. Draft schemas are in `schema/v0.2/`; examples are in `examples/v0.2/`. This is not a released specification.
+
+The corrected draft locks the approval snapshot and contemporaneous reasoning, checks time-bound authority, succession and attempt-specific exceptions, and distinguishes retrospective reasoning. The version-aware CLI rejects ambiguous/non-finite JSON; the original v0.1 CLI is unchanged. Publication is manual and version-isolated; no development push triggers deployment. See the proposal for limitations and release gates.

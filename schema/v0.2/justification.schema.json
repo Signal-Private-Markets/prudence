@@ -81,6 +81,11 @@
               "minLength": 1,
               "pattern": "\\S"
             }
+          },
+          "unavailableReason": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         },
         "required": [
@@ -89,6 +94,41 @@
           "tradeOffs",
           "uncertainties"
         ],
+        "anyOf": [
+          {
+            "properties": {
+              "benefits": {
+                "minItems": 1
+              }
+            }
+          },
+          {
+            "properties": {
+              "costsAndRisks": {
+                "minItems": 1
+              }
+            }
+          },
+          {
+            "properties": {
+              "tradeOffs": {
+                "minItems": 1
+              }
+            }
+          },
+          {
+            "properties": {
+              "uncertainties": {
+                "minItems": 1
+              }
+            }
+          },
+          {
+            "required": [
+              "unavailableReason"
+            ]
+          }
+        ],
         "additionalProperties": false
       }
     },
@@ -96,6 +136,12 @@
       "type": "string",
       "minLength": 1,
       "pattern": "\\S"
+    },
+    "context": {
+      "enum": [
+        "contemporaneous",
+        "retrospective"
+      ]
     }
   },
   "required": [
@@ -111,15 +157,23 @@
   "dependentRequired": {
     "assumptions": [
       "optionAssessments",
-      "decisionLogic"
+      "decisionLogic",
+      "context"
     ],
     "optionAssessments": [
       "assumptions",
-      "decisionLogic"
+      "decisionLogic",
+      "context"
     ],
     "decisionLogic": [
       "assumptions",
-      "optionAssessments"
+      "optionAssessments",
+      "context"
+    ],
+    "context": [
+      "assumptions",
+      "optionAssessments",
+      "decisionLogic"
     ]
   }
 }
