@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2 — Decision Deliberation (development draft; not released)
+
+- New version-specific core schemas for objective, criteria, constraints, stable options and selected option, and structured open questions on Decision; attributed assumptions, option assessments and decision logic on Justification.
+- Version-aware validator with additional deliberation references, contemporaneous selected-option assessment and evidence requirements for approved/superseded decisions, and supplied deliberation amendment consistency checks.
+- Synthetic open and approved examples and regression tests.
+- Breaking only for the v0.2 format: legacy alternatives and alternativesRejected are replaced by identified options and attributed assessments. Existing v0.1 schemas and validator remain intact. See [the proposal and migration contract](proposals/decision-deliberation.md).
+- Pending maintainer review, contribution sign-off and Signal release approval. No public release or namespace change.
+
 ## 0.1 — public draft (unreleased)
 
 First public draft for implementation and feedback.
