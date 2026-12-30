@@ -32,3 +32,10 @@ Release preparation: clarified Signal ownership and release authority, contribut
 - Reject duplicate keys and non-finite numbers in the version-aware entrypoint. The original v0.1 CLI and schemas are unchanged.
 - Add adversarial/positive regression tests, pull-request CI and manual-only version-isolated release assembly. Preserve v0.1 normative files from the immutable baseline; deploy no draft from a push to main.
 - Supplied snapshot consistency is not cryptographic integrity or proof of history completeness.
+
+
+### v0.2 foundational version continuity and integrity (development draft)
+
+- Introduce a reusable migration adapter registry and explicit 0.1 → 0.2 conversion, preserving original bytes, actor and source provenance, unmapped fields, supplemental documentation and verification of independently anchored migration reports. Block incomplete historical conversion rather than inventing deliberation; validate and checkpoint successful targets.
+- Require independently anchored integrity checkpoints for finalized v0.2 institutional records. Commit exact source bytes, records, field hashes and an ordered SHA-256 event chain. Verify same-version continuation against old trusted checkpoints, preserve immutable records and reject unrecorded field changes, omission or reordering of anchored events.
+- Add reference CLIs, protocol documentation and regression tests; no modification to original v0.1 schema or validator. Authentication of anchors, signatures, timestamp trust and proof of unrecorded events remain implementation responsibilities.

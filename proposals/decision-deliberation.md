@@ -49,7 +49,7 @@ In v0.2, each record has exactly one creation event; status events are allowed o
 
 The versioned file parser rejects duplicate JSON properties, nonstandard NaN/Infinity and numbers outside its finite numeric range (including ambiguous duplicate version declarations). The original v0.1 validator remains unchanged; valid interoperable v0.1 JSON retains v0.1 rules in the version-aware entrypoint.
 
-These guarantees establish consistency of the supplied records, not proof that history is complete, authentic or tamper-resistant. A jointly rewritten snapshot and history or omitted events may remain internally consistent. Cryptographic attestation and full creation snapshots for all record types, external evidence authentication, cross-record-set references and machine-enforceable substantive constraints remain future work.
+These structural guarantees establish consistency of the supplied records, not proof that history is complete or authentic. As a separate **mandatory finalization requirement for v0.2**, institutional records must be sealed and verified against an independently trusted integrity checkpoint; see the [version continuity and finalized integrity contract](continuity.md). A jointly rewritten snapshot and history can be distinguished from an earlier anchored checkpoint, but never-recorded events, factual truth, digital signatures, trusted timestamping, and independent anchor storage are outside structural validation.
 
 | Additional error code | Meaning |
 | --- | --- |
@@ -81,7 +81,7 @@ These guarantees establish consistency of the supplied records, not proof that h
 | formation-deliberation/v1 Justification extension | Copy documented assumptions, optionAssessments and decisionLogic to the matching attributed Justification. Do not merge different actors' views. |
 | Missing or ambiguous historical information | Flag for review; keep the source valid under v0.1 instead of asserting v0.2 conformance. |
 
-Migration is specified but not automated in this draft: the conversion requires evidence-backed human judgment when historical identities, objective, timing or selection are ambiguous. Do not mutate signed or published source records. Unknown historical values must not be represented as empty lists solely to achieve validation.
+The reference migration engine (`tools/prudence_migrate.py`) implements an explicit 0.1 → 0.2 adapter, archives the exact source and any supplements, and emits a verifiable migration report and target checkpoint only when target validation succeeds. Unknown or ambiguous historical information blocks migration; source-supported supplements can add absent fields, never overwrite recorded facts. Later version adapters reuse the [continuity contract](continuity.md). Do not mutate signed or published source records or invent undocumented values.
 
 ## 5. Acceptance and implementation
 
@@ -89,6 +89,7 @@ Migration is specified but not automated in this draft: the conversion requires 
 - A version-aware validator checks original rules and new schema/cross-record invariants.
 - A synthetic approved procurement decision captures competing actor-specific assessments, criteria, a trade-off, assumptions, uncertainty and an open question later resolved. A synthetic proposed decision preserves candidate options without approval or selection.
 - Positive and negative regression tests cover v0.1 compatibility, missing objective, ambiguous/unknown selections, inconsistent assessment references, missing or late reasoning, question lifecycle and amendment integrity.
+- Finalized record sets require independently anchored checkpoints; migration requires reproducible validation, provenance and source retention. Continuity regression tests cover successful and blocked migrations, amended and appended history, and tampering.
 - Public repository examples are synthetic; private formation and real implementation decision records stay outside the public repository.
 
 ### Local verification

@@ -74,3 +74,10 @@ Apache License 2.0. See `LICENSE`.
 The [Decision Deliberation Proposal](proposals/decision-deliberation.md) defines the versioned successor draft. The original v0.1 schemas and CLI remain unchanged. For local development use `python validate/prudence_validate_versioned.py FILE` to validate an explicitly declared v0.1 or v0.2 record set. Draft schemas are in `schema/v0.2/`; examples are in `examples/v0.2/`. This is not a released specification.
 
 The corrected draft locks the approval snapshot and contemporaneous reasoning, checks time-bound authority, succession and attempt-specific exceptions, and distinguishes retrospective reasoning. The version-aware CLI rejects ambiguous/non-finite JSON; the original v0.1 CLI is unchanged. Publication is manual and version-isolated; no development push triggers deployment. See the proposal for limitations and release gates.
+
+
+### Version continuity and finalized integrity
+
+The v0.2 draft requires **independently anchored integrity checkpoints for finalized institutional record sets**. The core validator still validates drafts and legacy data structurally. The new reference tools seal/verify exact record bytes, verify append-only event continuity, and produce reproducible, attributable migration archives with source retention. An independently trusted anchor store is an institutional implementation responsibility; hashes alone are not signatures or proof of authenticity or complete history.
+
+See [PRUDENCE version continuity and finalized integrity](proposals/continuity.md) for the protocol, migration adapter and command-line examples.

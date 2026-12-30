@@ -3,6 +3,8 @@
 
 The original v0.1 CLI, schemas, and checks remain unchanged. v0.2 uses its own
 schema namespace plus the v0.1 record rules and additional deliberation checks.
+VALID means structural validation; finalization of v0.2 institutional records
+requires the independently anchored checkpoint verified by tools/prudence_integrity.py.
 Usage: python validate/prudence_validate_versioned.py FILE [FILE ...]
 """
 from __future__ import annotations
