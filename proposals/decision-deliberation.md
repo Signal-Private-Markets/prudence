@@ -90,6 +90,6 @@ python validate/prudence_validate_versioned.py examples/v0.2/open-deliberation.j
 
 ## 6. Governance and remaining decisions
 
-This branch is a development draft only. Follow [GOVERNANCE.md](../GOVERNANCE.md) and [CONTRIBUTING.md](../CONTRIBUTING.md): discuss via issue, obtain DCO sign-off for each contribution, submit for maintainer review, allow the required comment period for breaking changes, and obtain written release approval from Signal's authorized representative. This draft does not modify the published v0.1 namespace, release workflow or rights granted under Apache 2.0.
+This branch is a development draft only. Follow [GOVERNANCE.md](../GOVERNANCE.md) and [CONTRIBUTING.md](../CONTRIBUTING.md): discuss via issue, verify individual DCO sign-offs for external contributions or recorded authorization for eligible internal contributions, subject to approval of the proposed contribution-policy amendment, submit for maintainer review, allow the required comment period for breaking changes, and obtain written release approval from Signal's authorized representative. This draft does not modify the published v0.1 namespace, release workflow or rights granted under Apache 2.0.
 
 Review topics before release include whether to separate question records from Decision snapshots, whether an additional lightweight profile is appropriate for routine low-impact operations, structured evaluation/constraints, and serving/tagging v0.2 under the canonical namespace. Domain-specific requirements remain extensions and must be validated separately.

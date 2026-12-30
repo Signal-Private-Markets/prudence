@@ -16,9 +16,15 @@ If Signal ceases operating or permanently withdraws maintenance, project adminis
 
 1. **Open an issue** describing the problem and the proposed change. For changes to concepts, fields, or record rules, include an example record set that the change makes representable or invalid.
 2. **Discuss.** The maintainer labels the issue: `editorial` (wording, examples, documentation), `compatible` (adds an optional field or concept), or `breaking` (removes or changes the meaning of a field, a rule, or a transition).
-3. **Submit a pull request** with the change, updated schemas, examples, and tests, and a `CHANGELOG.md` entry. Every commit carries a DCO sign-off (see `CONTRIBUTING.md`).
+3. **Submit a pull request** with the change, updated schemas, examples, and tests where applicable, and a `CHANGELOG.md` entry. External contributions require individual DCO sign-offs; authorized internal contributions may use a single recorded authorization covering the applicable changes. See `CONTRIBUTING.md`.
 4. **Review.** The maintainer reviews for consistency with the record rules and runs the validator and tests. `breaking` changes stay open for comment for at least 14 days.
-5. **Merge.** The maintainer merges approved pull requests into the next draft version.
+5. **Merge.** The maintainer merges approved pull requests into the next draft version only after verifying the applicable contribution authorization or DCO sign-offs and completing the review requirements.
+
+## Contribution policy and amendments
+
+An authorized Signal representative may approve changes to the contribution process in writing. Approval must identify the policy change and be recorded in the project's governance or review history. This authority does not change the Apache 2.0 license, rights already granted, or ownership of external contributions.
+
+An approved procedural amendment may apply to pending, unmerged internal contributions after the applicable authorization and rights confirmation are recorded. It must not retroactively reclassify independent external work or waive outstanding DCO sign-offs for external contributions. Until the applicable policy amendment is approved, the existing contribution requirements continue to govern.
 
 ## Releasing a version
 

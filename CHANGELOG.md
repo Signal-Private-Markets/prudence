@@ -6,7 +6,8 @@
 - Version-aware validator with additional deliberation references, contemporaneous selected-option assessment and evidence requirements for approved/superseded decisions, and supplied deliberation amendment consistency checks.
 - Synthetic open and approved examples and regression tests.
 - Breaking only for the v0.2 format: legacy alternatives and alternativesRejected are replaced by identified options and attributed assessments. Existing v0.1 schemas and validator remain intact. See [the proposal and migration contract](proposals/decision-deliberation.md).
-- Pending maintainer review, contribution sign-off and Signal release approval. No public release or namespace change.
+- Proposed contribution-policy clarification: externally submitted work retains individual DCO sign-off; authorized Signal internal development uses recorded pull-request-level authorization and rights confirmation. External contributor rights and Signal release authority are unchanged.
+- Pending maintainer review, contribution-policy approval and applicable authorization checks, and Signal release approval. No public release or namespace change.
 
 ## 0.1 — public draft (unreleased)
 
