@@ -1,40 +1,29 @@
 # Contributing
 
-Participants must follow the [Code of Conduct](CODE_OF_CONDUCT.md). It defines community standards and a structured process for reporting and reviewing concerns. Send concerns privately to admin@signalprivatemarkets.com.
+PRUDENCE's public core and accepted contributions are licensed under Apache 2.0. Participants must follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-Accepted contributions are licensed under Apache 2.0. The contribution process distinguishes authorized internal development by Signal Private Markets Infrastructure, Inc. (Signal) from contributions made independently by external contributors.
+## Signal-directed development
 
-## Internal contributions — recorded authorization
+Signal grants standing development authorization for work within the public PRUDENCE core directed by its authorized officers and performed by its authorized officers, employees or expressly authorized contractors. Eligible AI-assisted work is covered under the accountability of the responsible authorized human. Work is eligible only where Signal owns the relevant contribution or has sufficient rights to submit it under Apache 2.0.
 
-An internal contribution is work submitted under Signal's direction by an authorized officer, employee or expressly authorized contractor, where Signal owns the relevant work or holds sufficient rights under applicable agreements to submit it under Apache 2.0. A job title, affiliation, use of Signal's systems or participation in a project does not by itself establish internal status.
+Signal maintains the contributor's authorization, scope and applicable IP or licensing basis in its ordinary corporate or project records. Establish these once when the contributor joins or the scope is authorized; revisit them only when the scope, contributor, rights or source material changes, or a rights question arises. Confidential underlying agreements need not be made public.
 
-Internal commits do not require an individual Developer Certificate of Origin (DCO) sign-off on every commit. Instead, before merge, an authorized Signal representative records in the pull request (or a referenced approval record) that:
+No individual Developer Certificate of Origin (DCO) sign-off, repeated founder certification, or separate authorization per commit or pull request is required for eligible internal work. Maintainers verify that the work falls within standing authorization and established rights. If a contribution introduces independently owned material, uncertain rights or work outside the authorized scope, resolve that exception before merging. Access to the repository or organizational affiliation alone is not proof of rights.
 
-- the contribution is within the scope of authorized Signal development;
-- Signal owns the relevant work or has sufficient rights to submit it under Apache 2.0; and
-- the contribution has been reviewed under the project's governance and applicable license requirements.
+## Independent external contributions
 
-One recorded authorization may cover the related internal commits in a pull request. The approval record identifies the responsible representative and the contribution or commit range covered. It need not publicly disclose confidential IP or employment agreements. AI-assisted work, where eligible, is submitted under the accountability of an authorized Signal representative; the use of an AI tool is not an independent certification of rights.
-
-## External contributions — DCO sign-off
-
-External contributors must provide a [Developer Certificate of Origin](https://developercertificate.org/) (DCO) sign-off on each of their commits, certifying that they have the right to submit their contributions under the project's license:
+External contributors provide a [Developer Certificate of Origin](https://developercertificate.org/) (DCO) sign-off on each commit, certifying their right to submit that work:
 
 ```
 Signed-off-by: Your Name <you@example.com>
 ```
 
-`git commit -s` adds the sign-off. External contributions without the required sign-offs are not merged. A maintainer must not sign on an external contributor's behalf.
+Use `git commit -s`. Maintainers must not sign on behalf of an external contributor. Mixed contributions apply the appropriate route to each contributor and material; the internal route cannot waive an external contributor's sign-off or resolve uncertain rights.
 
-Mixed pull requests follow both routes: recorded authorization for qualifying internal contributions and individual DCO sign-offs for external contributions. If ownership, authorization or contributor classification is uncertain, resolve it before merge; the internal route cannot be used to bypass the DCO for external work.
+## Submitting changes
 
-## Before submitting
+- Use a pull request describing the change and its impact. Include tests, synthetic examples and a changelog entry when applicable.
+- Run the relevant validator and regression suite: `python -m unittest discover -s validate`. Use `python validate/prudence_validate.py FILE` for v0.1 or `python validate/prudence_validate_versioned.py FILE` for v0.2. Finalized v0.2 institutional records also require an independently anchored checkpoint.
+- Keep confidential data and real institutional records outside the public repository. Do not submit third-party material without sufficient rights.
 
-1. Run the tests: `python -m unittest discover -s validate`.
-2. Validate any example you add or change using the validator for its declared version. For v0.1: `python validate/prudence_validate.py <file>`. For the v0.2 development draft, use `python validate/prudence_validate_versioned.py <file>`.
-3. Use synthetic data only. Do not include real institutional records, personal data, or third-party material you cannot license under Apache 2.0.
-4. Add an entry to `CHANGELOG.md`.
-
-The process for review and approval is in `GOVERNANCE.md`. Contributors are credited in `CHANGELOG.md` and in the project's contributor record. Recognition is non-financial.
-
-Contributors retain copyright unless separately agreed. Neither DCO sign-off nor recorded internal authorization transfers copyright or supersedes applicable IP agreements. Accepted contributions are licensed under Apache 2.0 to everyone, including competing commercial implementers. Signal may use contributions in its commercial implementations under that license. Contributions create no automatic right to payment, equity, royalties or revenue participation; any such arrangement must be agreed separately.
+See [GOVERNANCE.md](GOVERNANCE.md) for risk-proportionate review and publication. Contributors receive attribution. Neither DCO nor standing authorization transfers copyright or supersedes IP agreements. Accepted contributions are available under Apache 2.0, including commercial use; participation does not create entitlement to payment, equity, royalties or revenue participation absent a separate agreement.

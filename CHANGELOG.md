@@ -6,7 +6,7 @@
 - Version-aware validator with additional deliberation references, contemporaneous selected-option assessment and evidence requirements for approved/superseded decisions, and supplied deliberation amendment consistency checks.
 - Synthetic open and approved examples and regression tests.
 - Breaking only for the v0.2 format: legacy alternatives and alternativesRejected are replaced by identified options and attributed assessments. Existing v0.1 schemas and validator remain intact. See [the proposal and migration contract](proposals/decision-deliberation.md).
-- Proposed contribution-policy clarification: externally submitted work retains individual DCO sign-off; authorized Signal internal development uses recorded pull-request-level authorization and rights confirmation. External contributor rights and Signal release authority are unchanged.
+- Proposed contribution-policy clarification: externally submitted work retains individual DCO sign-off; authorized Signal internal development uses standing authorization and established rights under Adaptive Governance. External contributor rights and Signal release authority are unchanged.
 - Pending maintainer review, contribution-policy approval and applicable authorization checks, and Signal release approval. No public release or namespace change.
 
 ## 0.1 — public draft (unreleased)
@@ -39,3 +39,10 @@ Release preparation: clarified Signal ownership and release authority, contribut
 - Introduce a reusable migration adapter registry and explicit 0.1 → 0.2 conversion, preserving original bytes, actor and source provenance, unmapped fields, supplemental documentation and verification of independently anchored migration reports. Block incomplete historical conversion rather than inventing deliberation; validate and checkpoint successful targets.
 - Require independently anchored integrity checkpoints for finalized v0.2 institutional records. Commit exact source bytes, records, field hashes and an ordered SHA-256 event chain. Verify same-version continuation against old trusted checkpoints, preserve immutable records and reject unrecorded field changes, omission or reordering of anchored events.
 - Add reference CLIs, protocol documentation and regression tests; no modification to original v0.1 schema or validator. Authentication of anchors, signatures, timestamp trust and proof of unrecorded events remain implementation responsibilities.
+
+
+### v0.2 Adaptive Governance (development draft)
+
+- Replace repeated internal commit or pull-request certifications with standing authorization for qualifying Signal-directed development; documented rights and scope are checked once and on material changes or exceptions. External DCO and unresolved-rights safeguards remain.
+- Remove the automatic 14-day public-comment gate for Signal-directed development, including unpublished specification drafts. Consultation for material impacts on external implementers of published versions is proportionate to actual impact. Record architectural decisions and retain independent review, required checks, protected main and separate written official-release approval.
+- Allow the authorized sponsor's procedural decision to apply to pending unmerged work with notice in its proposal. Existing contribution rights, Apache 2.0, prior records, and immutable published-version contracts remain unchanged.

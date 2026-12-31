@@ -29,7 +29,7 @@ Start with `QUICKSTART.md`.
 
 ## Community participation
 
-Participation in official PRUDENCE project spaces is governed by the [Code of Conduct](CODE_OF_CONDUCT.md). It includes a structured reporting and review process. Send concerns privately to admin@signalprivatemarkets.com. See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution requirements and [GOVERNANCE.md](GOVERNANCE.md) for technical review and release authority.
+Participation in official PRUDENCE project spaces is governed by the [Code of Conduct](CODE_OF_CONDUCT.md). It includes a structured reporting and review process. Send concerns privately to admin@signalprivatemarkets.com. See [CONTRIBUTING.md](CONTRIBUTING.md) for standing authorization of eligible Signal-directed work and external DCO requirements, and [GOVERNANCE.md](GOVERNANCE.md) for Adaptive Governance, risk-proportionate review and separate release authority.
 
 ## The release test
 
