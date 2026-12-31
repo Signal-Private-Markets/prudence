@@ -29,7 +29,7 @@ Start with `QUICKSTART.md`.
 
 ## Community participation
 
-Participation in official PRUDENCE project spaces is governed by the [Code of Conduct](CODE_OF_CONDUCT.md). It includes a structured reporting and review process. Send concerns privately to admin@signalprivatemarkets.com. See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution requirements and [GOVERNANCE.md](GOVERNANCE.md) for technical review and release authority.
+Participation in official PRUDENCE project spaces is governed by the [Code of Conduct](CODE_OF_CONDUCT.md). It includes a structured reporting and review process. Send concerns privately to admin@signalprivatemarkets.com. See [CONTRIBUTING.md](CONTRIBUTING.md) for standing authorization of eligible Signal-directed work and external DCO requirements, and [GOVERNANCE.md](GOVERNANCE.md) for Adaptive Governance, risk-proportionate review and separate release authority.
 
 ## The release test
 
@@ -68,3 +68,20 @@ Schema identifiers are permanent: published identifiers are never moved or reuse
 ## License
 
 Apache License 2.0. See `LICENSE`.
+
+## Development draft: v0.2 Decision Deliberation
+
+The [Decision Deliberation Proposal](proposals/decision-deliberation.md) defines the versioned successor draft. The original v0.1 schemas and CLI remain unchanged. For local development use `python validate/prudence_validate_versioned.py FILE` to validate an explicitly declared v0.1 or v0.2 record set. Draft schemas are in `schema/v0.2/`; examples are in `examples/v0.2/`. This is not a released specification.
+
+The corrected draft locks the approval snapshot and contemporaneous reasoning, checks time-bound authority, succession and attempt-specific exceptions, and distinguishes retrospective reasoning. The version-aware CLI rejects ambiguous/non-finite JSON; the original v0.1 CLI is unchanged. Publication is manual and version-isolated; no development push triggers deployment. See the proposal for limitations and release gates.
+
+
+### Version continuity and finalized integrity
+
+The v0.2 draft requires **independently anchored integrity checkpoints for finalized institutional record sets**. The core validator still validates drafts and legacy data structurally. The new reference tools seal/verify exact record bytes, verify append-only event continuity, and produce reproducible, attributable migration archives with source retention. An independently trusted anchor store is an institutional implementation responsibility; hashes alone are not signatures or proof of authenticity or complete history.
+
+See [PRUDENCE version continuity and finalized integrity](proposals/continuity.md) for the protocol, migration adapter and command-line examples.
+
+### Open Integrity Registry (v0.2 draft)
+
+The [open registry reference profile](proposals/integrity-registry.md) implements digest-only, Ed25519-signed checkpoint and migration-report receipts, scoped registration, transactional lineage continuity and portable offline verification. Install the optional service/test dependencies with `python -m pip install -r requirements-registry.txt`. The legacy validator dependency set remains unchanged. Registry use is provider-neutral; the reference process is loopback-only, not production infrastructure. Independently managed keys and retained head witnesses remain necessary for institutional trust.

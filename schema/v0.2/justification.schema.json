@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prudence.signalprivatemarkets.com/open/core/v0.2/schema/justification.schema.json",
+  "title": "Justification",
+  "description": "Reasoning stated by an actor. It is evidence of what was stated, not that the statement is true.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/recordId"
+    },
+    "type": {
+      "const": "Justification"
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/extensions"
+    },
+    "about": {
+      "$ref": "common.schema.json#/$defs/recordRef"
+    },
+    "statedBy": {
+      "$ref": "common.schema.json#/$defs/recordRef"
+    },
+    "statedAt": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "citesEvidence": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/recordRef"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "optionAssessments": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/recordId"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "benefits": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "costsAndRisks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "tradeOffs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "uncertainties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "unavailableReason": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "benefits",
+          "costsAndRisks",
+          "tradeOffs",
+          "uncertainties"
+        ],
+        "anyOf": [
+          {
+            "properties": {
+              "benefits": {
+                "minItems": 1
+              }
+            }
+          },
+          {
+            "properties": {
+              "costsAndRisks": {
+                "minItems": 1
+              }
+            }
+          },
+          {
+            "properties": {
+              "tradeOffs": {
+                "minItems": 1
+              }
+            }
+          },
+          {
+            "properties": {
+              "uncertainties": {
+                "minItems": 1
+              }
+            }
+          },
+          {
+            "required": [
+              "unavailableReason"
+            ]
+          }
+        ],
+        "additionalProperties": false
+      }
+    },
+    "decisionLogic": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "context": {
+      "enum": [
+        "contemporaneous",
+        "retrospective"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "about",
+    "statedBy",
+    "statedAt",
+    "statement"
+  ],
+  "additionalProperties": false,
+  "$comment": "PRUDENCE™: architecture and development by Signal Private Markets Infrastructure, Inc. Signal owns its original PRUDENCE material and directs the project. Outside contributions remain owned by their respective copyright holders unless separately agreed.",
+  "dependentRequired": {
+    "assumptions": [
+      "optionAssessments",
+      "decisionLogic",
+      "context"
+    ],
+    "optionAssessments": [
+      "assumptions",
+      "decisionLogic",
+      "context"
+    ],
+    "decisionLogic": [
+      "assumptions",
+      "optionAssessments",
+      "context"
+    ],
+    "context": [
+      "assumptions",
+      "optionAssessments",
+      "decisionLogic"
+    ]
+  }
+}

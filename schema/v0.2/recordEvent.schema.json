@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prudence.signalprivatemarkets.com/open/core/v0.2/schema/recordEvent.schema.json",
+  "title": "Record Event",
+  "description": "An append-only entry for each creation or change of a record.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/recordId"
+    },
+    "type": {
+      "const": "RecordEvent"
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/extensions"
+    },
+    "subject": {
+      "$ref": "common.schema.json#/$defs/recordRef"
+    },
+    "actor": {
+      "$ref": "common.schema.json#/$defs/recordRef"
+    },
+    "at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "change": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "created",
+            "status_changed",
+            "amended"
+          ]
+        },
+        "field": {
+          "type": "string"
+        },
+        "from": {},
+        "to": {},
+        "approvalSnapshot": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "allOf": [
+                {
+                  "$ref": "decision.schema.json"
+                },
+                {
+                  "properties": {
+                    "status": {
+                      "const": "approved"
+                    }
+                  },
+                  "not": {
+                    "required": [
+                      "supersededBy"
+                    ]
+                  }
+                }
+              ]
+            },
+            "justifications": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "justification.schema.json"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "justifications"
+          ],
+          "additionalProperties": false
+        },
+        "successor": {
+          "$ref": "common.schema.json#/$defs/recordRef"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "status_changed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "field",
+              "from",
+              "to"
+            ],
+            "properties": {
+              "field": {
+                "const": "status"
+              },
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "created"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "field"
+                  ]
+                },
+                {
+                  "required": [
+                    "from"
+                  ]
+                },
+                {
+                  "required": [
+                    "to"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "status_changed"
+              },
+              "to": {
+                "const": "approved"
+              }
+            },
+            "required": [
+              "to"
+            ]
+          },
+          "then": {
+            "required": [
+              "approvalSnapshot"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "approvalSnapshot"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "status_changed"
+              },
+              "to": {
+                "const": "superseded"
+              }
+            },
+            "required": [
+              "to"
+            ]
+          },
+          "then": {
+            "required": [
+              "successor"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "successor"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "amended"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "field",
+              "from",
+              "to"
+            ],
+            "properties": {
+              "field": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "prior": {
+      "oneOf": [
+        {
+          "$ref": "common.schema.json#/$defs/recordRef"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "subject",
+    "actor",
+    "at",
+    "change",
+    "prior"
+  ],
+  "additionalProperties": false,
+  "$comment": "PRUDENCE™: architecture and development by Signal Private Markets Infrastructure, Inc. Signal owns its original PRUDENCE material and directs the project. Outside contributions remain owned by their respective copyright holders unless separately agreed."
+}

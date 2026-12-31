@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prudence.signalprivatemarkets.com/open/core/v0.2/schema/decision.schema.json",
+  "title": "Decision",
+  "description": "A choice made under a mandate.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/recordId"
+    },
+    "type": {
+      "const": "Decision"
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/extensions"
+    },
+    "mandate": {
+      "$ref": "common.schema.json#/$defs/recordRef"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decidedBy": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/recordRef"
+      },
+      "minItems": 1
+    },
+    "authorization": {
+      "$ref": "common.schema.json#/$defs/recordRef"
+    },
+    "authorizationVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "approved",
+        "rejected",
+        "superseded"
+      ]
+    },
+    "approval": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "approved",
+            "rejected",
+            "not_required_standing_authority"
+          ]
+        },
+        "approvedBy": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/recordRef"
+          }
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "decidedAt": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "effectiveAt": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "knowledgeAsOf": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/recordRef"
+      }
+    },
+    "supersededBy": {
+      "$ref": "common.schema.json#/$defs/recordRef"
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "options": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/recordId"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "selectedOption": {
+      "oneOf": [
+        {
+          "$ref": "common.schema.json#/$defs/recordId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "openQuestions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "questionId": {
+            "$ref": "common.schema.json#/$defs/recordId"
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "resolved"
+            ]
+          },
+          "raisedBy": {
+            "$ref": "common.schema.json#/$defs/recordRef"
+          },
+          "raisedAt": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          },
+          "assignedTo": {
+            "$ref": "common.schema.json#/$defs/recordRef"
+          },
+          "resolvedBy": {
+            "$ref": "common.schema.json#/$defs/recordRef"
+          },
+          "resolvedAt": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          },
+          "resolution": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/recordRef"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "questionId",
+          "question",
+          "status",
+          "raisedBy",
+          "raisedAt"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "resolved"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "resolvedBy",
+                "resolvedAt",
+                "resolution"
+              ]
+            },
+            "else": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "resolvedBy"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "resolvedAt"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "resolution"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "mandate",
+    "summary",
+    "decidedBy",
+    "authorization",
+    "authorizationVersion",
+    "status",
+    "approval",
+    "knowledgeAsOf",
+    "objective",
+    "criteria",
+    "constraints",
+    "options",
+    "selectedOption",
+    "openQuestions"
+  ],
+  "additionalProperties": false,
+  "$comment": "PRUDENCE™: architecture and development by Signal Private Markets Infrastructure, Inc. Signal owns its original PRUDENCE material and directs the project. Outside contributions remain owned by their respective copyright holders unless separately agreed.",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "approved",
+              "superseded"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "selectedOption": {
+            "$ref": "common.schema.json#/$defs/recordId"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "rejected"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "selectedOption": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

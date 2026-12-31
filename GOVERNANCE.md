@@ -1,37 +1,37 @@
-# Governance
+# Adaptive Governance
 
-## Roles
+PRUDENCE governs the continuity of consequential decisions. Its own development follows the same principle: preserve authority, evidence, accountability and history; make review proportionate to impact rather than multiply approvals.
 
-- **Project owner and sponsor: Signal Private Markets Infrastructure, Inc.** Signal architected and developed PRUDENCE, owns its original material and project name, and directs releases. Ownership of outside contributions stays with the respective copyright holders unless separately agreed.
-- **Maintainers.** Signal appoints maintainers to administer the repository, review contributions and prepare releases. Signal retains final release authority.
-- **Contributors.** Anyone may propose changes. Contributions receive attribution in the project history and contributor record. Recognition is non-financial unless a separate agreement provides otherwise.
+## Authority and continuity
 
-## Open core and continuity
+- **Signal Private Markets Infrastructure, Inc.** is the project sponsor, architect and developer; it owns its original PRUDENCE material and project name and retains final authority over the canonical public core, project governance and official releases. Signal appoints maintainers to review, administer and prepare releases; authorized officers direct internal development.
+- The canonical public core and accepted contributions remain under Apache 2.0. Published licenses continue independently of Signal. Outside contributors retain ownership unless separately agreed; implementers may build commercial or proprietary implementations consistent with the license.
+- If Signal permanently withdraws or ceases operating, project administration may pass to a continuity maintainer under arrangements made by Signal. Any transfer of release authority is publicly documented; it does not revoke published licenses, transfer third-party copyright or open proprietary assets.
 
-Signal commits to keeping the canonical public core and accepted contributions under Apache 2.0. The rights granted in published versions continue independently of the sponsor or maintainer. Other implementers may build commercial and proprietary implementations consistent with Apache 2.0.
+## Review proportional to impact
 
-If Signal ceases operating or permanently withdraws maintenance, project administration may pass to a continuity maintainer under arrangements made by Signal. Any change in release authority will be publicly documented. It does not revoke published licenses, transfer contributors' copyright, or open Signal's proprietary assets.
+| Change | Required review |
+| --- | --- |
+| Routine — documentation, examples, minor corrections | Concise PR description and applicable checks; lightweight maintainer review as required by repository protections. |
+| Technical — compatible validator, implementation or workflow improvements | Relevant tests and technical review of the affected behavior. |
+| Architectural — schema semantics, record rules, version migration or integrity requirements, breaking changes | Document the choice, alternatives/impact and compatibility or migration plan; independent maintainer technical and architectural review; passing regression checks. |
+| Strategic — governance, license, project ownership, official releases | Recorded approval by an authorized Signal representative, with any applicable technical or rights review. |
 
-## Proposing a change
+A PR may itself be the change record; use an issue or design proposal when discussion or architectural impact warrants it. Classify consequential changes in the PR or issue text; a separate label is not a merge gate. Preserve the rationale, scope, review results and material amendments in the PR or linked PRUDENCE decision record. Do not duplicate records merely for procedure.
 
-1. **Open an issue** describing the problem and the proposed change. For changes to concepts, fields, or record rules, include an example record set that the change makes representable or invalid.
-2. **Discuss.** The maintainer labels the issue: `editorial` (wording, examples, documentation), `compatible` (adds an optional field or concept), or `breaking` (removes or changes the meaning of a field, a rule, or a transition).
-3. **Submit a pull request** with the change, updated schemas, examples, and tests, and a `CHANGELOG.md` entry. Every commit carries a DCO sign-off (see `CONTRIBUTING.md`).
-4. **Review.** The maintainer reviews for consistency with the record rules and runs the validator and tests. `breaking` changes stay open for comment for at least 14 days.
-5. **Merge.** The maintainer merges approved pull requests into the next draft version.
+## Development and consultation
 
-## Releasing a version
+- Authorized internal (including eligible AI-assisted) development proceeds under standing authorization in [CONTRIBUTING.md](CONTRIBUTING.md). No repeated founder sign-off or per-PR rights certification is required where scope and rights are already established. External contributions retain DCO; unresolved rights are an exception to resolve before merge.
+- **Signal-directed development, including changes to unpublished specification drafts, has no mandatory public-comment waiting period.** Once applicable tests, review and rights checks are complete, an authorized maintainer may merge. Publish material changes in the proposal/changelog and keep feedback welcome.
+- For a change that would materially affect known external implementers of a published version, the maintainer determines and records the appropriate notice, migration assistance and, where beneficial, consultation period based on actual impact. No fixed period applies automatically, and urgent security or corrective changes can proceed with a documented rationale. Published contracts are never silently modified.
+- All repository protections remain operative. No procedural amendment bypasses required checks, approvals or conversation resolution, and no one approves their own work in lieu of required independent review.
 
-1. The maintainer proposes a release: version number, change list, and validation results.
-2. Signal's authorized representative approves it in writing. No version is published without that approval.
-3. The release is tagged and published under the canonical namespace.
+## Policy amendments
 
-## Versioning
+An authorized Signal representative may adopt procedural amendments through a written decision recorded in the project history or PR. The decision identifies the scope and effective date. An explicitly authorized procedural amendment may apply to pending, unmerged work, with notice in the affected proposal; prior records are retained. It cannot waive external DCO, confer missing IP rights, revoke existing licenses or authorize changes beyond Signal's authority.
 
-- Versions are `MAJOR.MINOR`. While `MAJOR` is 0, any release may contain breaking changes, recorded in `CHANGELOG.md`.
-- Published versions are never modified. Changes are made only by publishing a successor version. Superseded versions remain available.
-- A record set declares the version it follows in its `prudence` field.
+## Official releases
 
-## Implementation claims
+A release is distinct from merging a development draft. The maintainer identifies the version, material changes and verified results; an authorized Signal representative approves publication in writing. Only then may the authorized release tag be created and the canonical version published through controlled release infrastructure. Versions use `MAJOR.MINOR`; while major is 0, releases may contain documented breaking changes. Published versions are immutable and superseded versions remain available. Each record set declares its version.
 
-Any implementer may state accurately which version it implements. No implementer may claim endorsement or certification by Signal without a separate written agreement with Signal.
+Implementers may accurately identify the version they implement. No endorsement or certification by Signal may be claimed without a separate written agreement.
