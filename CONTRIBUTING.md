@@ -23,7 +23,7 @@ Use `git commit -s`. Maintainers must not sign on behalf of an external contribu
 ## Submitting changes
 
 - Use a pull request describing the change and its impact. Include tests, synthetic examples and a changelog entry when applicable.
-- Run the relevant validator and regression suite: `python -m unittest discover -s validate`. Use `python validate/prudence_validate.py FILE` for v0.1 or `python validate/prudence_validate_versioned.py FILE` for v0.2. Finalized v0.2 institutional records also require an independently anchored checkpoint.
+- Install full development dependencies with `python -m pip install -r requirements-registry.txt`. Run the relevant validator and regression suite: `python -m unittest discover -s validate`. Use `python validate/prudence_validate.py FILE` for v0.1 or `python validate/prudence_validate_versioned.py FILE` for v0.2. Finalized v0.2 institutional records also require an independently anchored checkpoint.
 - Keep confidential data and real institutional records outside the public repository. Do not submit third-party material without sufficient rights.
 
 See [GOVERNANCE.md](GOVERNANCE.md) for risk-proportionate review and publication. Contributors receive attribution. Neither DCO nor standing authorization transfers copyright or supersedes IP agreements. Accepted contributions are available under Apache 2.0, including commercial use; participation does not create entitlement to payment, equity, royalties or revenue participation absent a separate agreement.

@@ -31,6 +31,7 @@ V01_PATHS = (
 V02_PATHS = {
     "proposals/decision-deliberation.md": "proposals/decision-deliberation.md",
     "proposals/continuity.md": "proposals/continuity.md",
+    "proposals/integrity-registry.md": "proposals/integrity-registry.md",
     "GOVERNANCE.md": "GOVERNANCE.md", "CONTRIBUTING.md": "CONTRIBUTING.md",
     "CHANGELOG.md": "CHANGELOG.md",
     "LICENSE": "LICENSE", "NOTICE": "NOTICE",
@@ -80,7 +81,7 @@ def assemble(output, release_ref=None, approval=None):
     write(new / "index.html", (
         '<!doctype html><html lang="en"><meta charset="utf-8"><title>PRUDENCE v0.2</title>'
         '<h1>PRUDENCE v0.2</h1><p>Decision Deliberation</p>'
-        '<p><a href="proposals/decision-deliberation.md">Specification</a> · <a href="proposals/continuity.md">Continuity and integrity</a> · '
+        '<p><a href="proposals/decision-deliberation.md">Specification</a> · <a href="proposals/continuity.md">Continuity and integrity</a> · <a href="proposals/integrity-registry.md">Integrity Registry</a> · '
         f'<a href="{html.escape(source_url, quote=True)}">Source and validator</a> · '
         '<a href="../v0.1/">v0.1</a></p><h2>Canonical schemas</h2><ul>' + links +
         '</ul><p><a href="examples/procurement-deliberation.json">Approved example</a> · '

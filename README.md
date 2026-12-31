@@ -81,3 +81,7 @@ The corrected draft locks the approval snapshot and contemporaneous reasoning, c
 The v0.2 draft requires **independently anchored integrity checkpoints for finalized institutional record sets**. The core validator still validates drafts and legacy data structurally. The new reference tools seal/verify exact record bytes, verify append-only event continuity, and produce reproducible, attributable migration archives with source retention. An independently trusted anchor store is an institutional implementation responsibility; hashes alone are not signatures or proof of authenticity or complete history.
 
 See [PRUDENCE version continuity and finalized integrity](proposals/continuity.md) for the protocol, migration adapter and command-line examples.
+
+### Open Integrity Registry (v0.2 draft)
+
+The [open registry reference profile](proposals/integrity-registry.md) implements digest-only, Ed25519-signed checkpoint and migration-report receipts, scoped registration, transactional lineage continuity and portable offline verification. Install the optional service/test dependencies with `python -m pip install -r requirements-registry.txt`. The legacy validator dependency set remains unchanged. Registry use is provider-neutral; the reference process is loopback-only, not production infrastructure. Independently managed keys and retained head witnesses remain necessary for institutional trust.
